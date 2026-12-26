@@ -145,6 +145,44 @@
     <div class="eyebrow">A LITTLE SURPRISE FOR SOMEONE SPECIAL</div>
     <h1>Happy Birthday Maham</h1>
     <p class="subtitle">You make my world more beautiful ❤️</p>
+    <div id="countdown" style="
+  margin:25px auto;
+  color:white;
+  font-size:22px;
+  font-weight:bold;
+  letter-spacing:2px;
+">
+  Loading Countdown...
+</div>
+
+<script>
+function updateCountdown() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 0, 3, 0, 0, 0);
+
+  if (now >= target && now < new Date(now.getFullYear(), 0, 4)) {
+    document.getElementById("countdown").innerHTML =
+      "🎂 HAPPY BIRTHDAY MAHAM ❤️";
+    return;
+  }
+
+  if (now >= target) {
+    target = new Date(now.getFullYear() + 1, 0, 3, 0, 0, 0);
+  }
+
+  const diff = target - now;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  document.getElementById("countdown").innerHTML =
+    `❤️ ${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds ❤️`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
     <div class="heart">♥</div>
     <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
       Open Our Memories
@@ -470,6 +508,32 @@ function checkBirthdaySurprise() {
 }
 
 checkBirthdaySurprise();
+function updateCountdown() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 0, 3, 0, 0, 0);
+
+  if (now >= target && now < new Date(now.getFullYear(), 0, 4)) {
+    document.getElementById("countdown").textContent =
+      "🎂 HAPPY BIRTHDAY MAHAM ❤️";
+    return;
+  }
+
+  if (now >= target) {
+    target = new Date(now.getFullYear() + 1, 0, 3, 0, 0, 0);
+  }
+
+  const diff = target - now;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+
+  document.getElementById("countdown").textContent =
+    `❤️ ${days} Days : ${hours} Hours : ${minutes} Minutes : ${seconds} Seconds ❤️`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 </script>
 </body>
 </html>
