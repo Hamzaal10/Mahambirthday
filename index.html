@@ -433,6 +433,43 @@
 
   init();
 </script>
+<!-- MAHAM MIDNIGHT SURPRISE -->
+<div id="birthdaySurprise" style="
+display:none;
+position:fixed;
+inset:0;
+z-index:9999;
+background:linear-gradient(135deg,#090909,#4b0015);
+color:white;
+text-align:center;
+padding:25px;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+">
+  <h1 style="font-family:cursive;color:#ff4d79;font-size:42px;">
+    Happy Birthday Maham ❤️
+  </h1>
+  <h2>You are my most beautiful memory.</h2>
+  <p>May your life always be filled with love and happiness.</p>
+  <div style="font-size:45px;">🌹 ❤️ 🌹</div>
+  <button onclick="document.getElementById('birthdaySurprise').style.display='none'"
+  style="padding:14px 25px;border:0;border-radius:25px;background:#ff315c;color:white;">
+    Open My Website
+  </button>
+</div>
 
+<script>
+function checkBirthdaySurprise() {
+  const now = new Date();
+  const birthday = new Date(now.getFullYear(), 0, 3, 0, 0, 0);
+
+  if (now >= birthday && now < new Date(now.getFullYear(), 0, 4, 0, 0, 0)) {
+    document.getElementById("birthdaySurprise").style.display = "flex";
+  }
+}
+
+checkBirthdaySurprise();
+</script>
 </body>
 </html>
