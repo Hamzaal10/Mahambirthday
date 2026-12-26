@@ -202,7 +202,7 @@ setInterval(updateCountdown, 1000);
   <section id="memories">
     <h2>Our Beautiful Memories</h2>
     <p class="subtitle">Every picture holds a little piece of happiness.</p>
-    <div id="gallery" class="gallery">
+    <div id="gallery" class="gallery" style="display:none;">
       <p>Loading our memories...</p>
     </div>
     <div class="controls">
@@ -535,5 +535,20 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 </script>
+  
+<script>
+function showBirthdayPhotos() {
+  const now = new Date();
+  const birthday = new Date(2027, 0, 3, 0, 0, 0);
+
+  if (now >= birthday) {
+    document.getElementById("gallery").style.display = "grid";
+  }
+}
+
+showBirthdayPhotos();
+setInterval(showBirthdayPhotos, 1000);
+</script>
+
 </body>
 </html>
