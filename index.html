@@ -299,19 +299,11 @@
     document.getElementById("viewer").style.display = "none";
   }
 
-  async function loadMusic() {
-    try {
-      const files = await getFiles(MUSIC_BUCKET);
-      const track = files.find(file => /\.(mp3|wav|ogg)$/i.test(file.name));
-      if (!track) return;
-
-      musicUrl = await signedUrl(MUSIC_BUCKET, track.name);
-      document.getElementById("music").src = musicUrl;
-    } catch (error) {
-      console.error("Music loading error:", error);
-    }
-  }
-
+ async function loadMusic() {
+  const audio = document.getElementById("music");
+  audio.src = "./piano.mp3";
+  audio.load();
+}
   async function toggleMusic() {
     const audio = document.getElementById("music");
     const button = document.getElementById("musicButton");
